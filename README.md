@@ -44,6 +44,8 @@ claude mcp add passgeo -- npx -y github:dontmessdesign-hue/passgeo-mcp
 ### Quick Terminal Check (No MCP Client Needed)
 ```bash
 npx -y github:dontmessdesign-hue/passgeo-mcp --check https://yourdomain.com
+
+[![dontmessdesign-hue/passgeo-mcp MCP server](https://glama.ai/mcp/servers/dontmessdesign-hue/passgeo-mcp/badges/score.svg)](https://glama.ai/mcp/servers/dontmessdesign-hue/passgeo-mcp)
 ```
 
 ---
