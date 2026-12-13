@@ -48,33 +48,33 @@ npx -y github:dontmessdesign-hue/passgeo-mcp --check https://yourdomain.com
 
 ---
 
-## Included MCP Tools
+## Included MCP Tools (7 Zero-Dependency Tools)
 
 | Tool | What It Does | Output |
 | :--- | :--- | :--- |
+| **`run_launch_preflight`** | **Signature Dual-Compliance Gate**: runs BOTH live AI Search (GEO) via [PassGEO](https://getpassgeo.com) AND WCAG 2.2 / US ADA / EU EAA accessibility via [PassWCAG](https://passwcag.com) in parallel | Combined Launch Gate pass/fail summary, both live report URLs, and an embeddable `PassGEO AI Ready` SVG badge |
+| **`generate_llms_txt`** | Fetches any live site and scaffolds a clean `llmstxt.org`-compliant `/llms.txt` Markdown file locally | Ready-to-save `llms.txt` with title, summary, and discovered canonical internal links |
+| **`generate_ai_robots_txt`** | Generates a clean dual-policy `robots.txt` locally | Explicitly allows AI Search citation bots (`OAI-SearchBot`, `PerplexityBot`, `Claude-SearchBot`, `Google-Extended`) while optionally blocking unpaid model-training scrapers (`GPTBot`, `ClaudeBot`, `CCBot`) |
 | **`audit_geo_live`** | Runs a live 16-rule AI Search (GEO) audit via [PassGEO](https://getpassgeo.com) | Score (0–100), Grade, 4 Pillar scores, blocked AI bots, `/llms.txt` status, top findings, and live report URL with **free `robots.txt` & `/llms.txt`** |
-| **`check_ai_crawlers`** | Parses `/robots.txt` (RFC 9309) locally | Separates **AI Search Citation bots** (`OAI-SearchBot`, `PerplexityBot`, `Claude-SearchBot`, `Google-Extended`) from **Model Training scrapers** (`GPTBot`, `ClaudeBot`, `CCBot`) + generates dual-policy `robots.txt` |
+| **`check_ai_crawlers`** | Parses `/robots.txt` (RFC 9309) locally | Separates **AI Search Citation bots** from **Model Training scrapers** + recommends a dual-policy `robots.txt` |
 | **`validate_llms_txt`** | Probes `/llms.txt` & `/llms-full.txt` | Catches SPA/Shopify/WordPress `HTTP 200 text/html` soft-404 traps and checks `llmstxt.org` Markdown structure |
 | **`audit_wcag_launch`** | Runs a WCAG 2.2 / US ADA / EU EAA accessibility check via [PassWCAG](https://passwcag.com) | Live accessibility score, critical blockers, and report URL |
 
 ---
 
-## 2026 GEO Tool Comparison
+## Example Prompts Inside Cursor / Claude Code
 
-| Tool | Pricing Model | Exports WordPress Plugin / Cloudflare Worker? | Best For |
-| :--- | :--- | :---: | :--- |
-| **PassGEO (`getpassgeo.com`)** | `$29` / `$49` one-time (`$149` DFY) | **Yes** | Fixing technical AI Search blockers once (zero subscriptions) |
-| **GeoRankNow / Decoding** | Free web utilities | No (text only) | Quick manual checks |
-| **Otterly.ai** | `$29–$489/mo` | No | Monthly prompt tracking |
-| **Peec AI** | Monthly SaaS | No | Ongoing LLM mention tracking |
-| **Profound** | Enterprise (`$499+/mo`) | No | Enterprise analytics |
+- *"Before we deploy, run `run_launch_preflight` on `https://mysite.com` to verify both AI Search (GEO) and WCAG 2.2 legal accessibility."*
+- *"Call `generate_llms_txt` and `generate_ai_robots_txt` for `https://mysite.com` and save both files into `public/`."*
+- *"Use `check_ai_crawlers` on `https://mystore.com` to make sure we aren't blocking `OAI-SearchBot` or `PerplexityBot`."*
 
 ---
 
-## Free vs. Optional One-Time Pro Fix Kits
+## Free vs. One-Time Pro Fix Kits (Zero Subscriptions)
 
-- **100% Free Forever (via MCP & Web)**: Live 16-rule AI Search audit, 12-bot crawler matrix, `/llms.txt` soft-404 check, and free copy-paste homepage `robots.txt` + `llms.txt`.
-- **Optional One-Time Pro Fix Kits ([getpassgeo.com](https://getpassgeo.com/pricing) — `$29` / `$49` once)**:
+- **100% Free Forever (via MCP & Web)**:
+  - Live 16-rule AI Search audit, 12-bot crawler matrix, `/llms.txt` soft-404 check, local `llms.txt` & `robots.txt` generators, and embeddable `PassGEO AI Ready` SVG badges.
+- **Optional One-Time Pro Fix Kits ([getpassgeo.com](https://getpassgeo.com/pricing) — `$29` / `$49` once, no `$199/mo` SaaS)**:
   - **Single-File WordPress Auto-Fix Plugin (`.php`)** — 30-second install, zero coding
   - **Cloudflare Edge Auto-Fix Worker (`HTMLRewriter .js`)** — fixes Shopify, Webflow & static sites with zero theme edits
   - **Multi-Page Deep Crawl (`5–20 pages`)** + complete `/llms-full.txt` + HTML / Next.js / Shopify Liquid `@graph` JSON-LD
