@@ -1,0 +1,16 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-07-09/server.schema.json",
+  "name": "com.getpassgeo/passgeo-mcp",
+  "description": "Website Launch Pre-Flight MCP Server: audit ChatGPT/Perplexity/Claude AI Search (GEO) visibility, 12 AI crawlers, /llms.txt, Schema.org JSON-LD, and WCAG 2.2 accessibility right inside Cursor, Claude Code & Windsurf.",
+  "version": "1.0.0",
+  "packages": [
+    {
+      "registry_name": "npm",
+      "name": "passgeo-mcp",
+      "version": "1.0.0",
+      "runtime_hint": "npx",
+      "package_arguments": [],
+      "environment_variables": []
+    }
+  ]
+}
