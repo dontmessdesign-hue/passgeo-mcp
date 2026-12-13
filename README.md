@@ -1,5 +1,7 @@
 # PassGEO MCP — Website Launch Pre-Flight Server (AI Search GEO + WCAG 2.2)
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-dontmessdesign-hue-passgeo-mcp-e07a108c/badge.svg)](https://www.tensorblock.co/mcp/servers/github-dontmessdesign-hue-passgeo-mcp-e07a108c)
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/licenses/MIT)
 [![MCP Compatible](https://img.shields.io/badge/MCP-Cursor%20%7C%20Claude%20%7C%20Windsurf-indigo)](https://getpassgeo.com)
 [![Zero Dependencies](https://img.shields.io/badge/Dependencies-0-emerald)](https://getpassgeo.com)
