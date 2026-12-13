@@ -3,6 +3,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/licenses/MIT)
 [![MCP Compatible](https://img.shields.io/badge/MCP-Cursor%20%7C%20Claude%20%7C%20Windsurf-indigo)](https://getpassgeo.com)
 [![Zero Dependencies](https://img.shields.io/badge/Dependencies-0-emerald)](https://getpassgeo.com)
+[![dontmessdesign-hue/passgeo-mcp MCP server](https://glama.ai/mcp/servers/dontmessdesign-hue/passgeo-mcp/badges/score.svg)](https://glama.ai/mcp/servers/dontmessdesign-hue/passgeo-mcp)
 
 Give **Cursor**, **Claude Code**, **Claude Desktop**, **Windsurf**, and **VS Code** instant pre-flight checks for **AI Search (GEO)** and **WCAG 2.2 Accessibility** before you ship any website to production.
 
@@ -44,8 +45,6 @@ claude mcp add passgeo -- npx -y github:dontmessdesign-hue/passgeo-mcp
 ### Quick Terminal Check (No MCP Client Needed)
 ```bash
 npx -y github:dontmessdesign-hue/passgeo-mcp --check https://yourdomain.com
-
-[![dontmessdesign-hue/passgeo-mcp MCP server](https://glama.ai/mcp/servers/dontmessdesign-hue/passgeo-mcp/badges/score.svg)](https://glama.ai/mcp/servers/dontmessdesign-hue/passgeo-mcp)
 ```
 
 ---
