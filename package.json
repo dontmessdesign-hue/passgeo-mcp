@@ -1,0 +1,44 @@
+{
+  "name": "passgeo-mcp",
+  "version": "1.0.0",
+  "description": "Free open-source MCP server for Cursor, Claude Code & Windsurf: audit AI Search (GEO) visibility across 12 AI crawlers, validate /llms.txt & Schema JSON-LD, and run WCAG 2.2 accessibility pre-flight checks before launch.",
+  "type": "module",
+  "bin": {
+    "passgeo-mcp": "./bin/passgeo-mcp.mjs"
+  },
+  "files": [
+    "bin/",
+    "README.md",
+    "LICENSE",
+    "smithery.yaml",
+    "server.json"
+  ],
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "geo",
+    "ai-seo",
+    "llms-txt",
+    "chatgpt-search",
+    "perplexity",
+    "robots-txt",
+    "schema-org",
+    "json-ld",
+    "wcag",
+    "accessibility",
+    "cursor",
+    "claude-code",
+    "passgeo"
+  ],
+  "author": "PassGEO <support@getpassgeo.com>",
+  "license": "MIT",
+  "homepage": "https://getpassgeo.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dontmessdesign-hue/passgeo-mcp.git"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
