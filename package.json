@@ -1,7 +1,7 @@
 {
   "name": "passgeo-mcp",
-  "version": "1.0.0",
-  "description": "Free open-source MCP server for Cursor, Claude Code & Windsurf: audit AI Search (GEO) visibility across 12 AI crawlers, validate /llms.txt & Schema JSON-LD, and run WCAG 2.2 accessibility pre-flight checks before launch.",
+  "version": "1.1.0",
+  "description": "Open-source Website Launch Pre-Flight MCP server for Cursor, Claude Code & Windsurf: run dual GEO (AI Search) + WCAG 2.2 (ADA/EAA) audits, validate 12 AI crawlers, and generate ready-to-save /llms.txt & AI robots.txt locally.",
   "type": "module",
   "bin": {
     "passgeo-mcp": "./bin/passgeo-mcp.mjs"
@@ -11,7 +11,8 @@
     "README.md",
     "LICENSE",
     "smithery.yaml",
-    "server.json"
+    "server.json",
+    "Dockerfile"
   ],
   "keywords": [
     "mcp",
