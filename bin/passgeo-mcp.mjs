@@ -15,7 +15,7 @@ import readline from "node:readline";
 
 const SERVER_INFO = {
   name: "passgeo-mcp",
-  version: "1.2.0",
+  version: "1.3.0",
 };
 
 const SUPPORTED_PROTOCOL_VERSION = "2024-11-05";
@@ -482,7 +482,119 @@ async function runLaunchPreflight(rawUrl) {
   };
 }
 
+async function runProbeAiFirewall(rawUrl) {
+  const { href, host } = normalizeUrl(rawUrl);
+  const agents = [
+    {
+      botName: "OAI-SearchBot",
+      category: "search_citation",
+      userAgent:
+        "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; OAI-SearchBot/1.0; +https://openai.com/searchbot",
+    },
+    {
+      botName: "PerplexityBot",
+      category: "search_citation",
+      userAgent:
+        "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; PerplexityBot/1.0; +https://perplexity.ai/perplexitybot",
+    },
+    {
+      botName: "Claude-SearchBot",
+      category: "search_citation",
+      userAgent:
+        "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; Claude-SearchBot/1.0; +https://www.anthropic.com",
+    },
+    {
+      botName: "GPTBot",
+      category: "model_training",
+      userAgent:
+        "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; GPTBot/1.2; +https://openai.com/gptbot",
+    },
+  ];
+
+  const probes = await Promise.all(
+    agents.map(async (bot) => {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 5000);
+      try {
+        const res = await fetch(href, {
+          method: "GET",
+          redirect: "follow",
+          signal: controller.signal,
+          headers: {
+            "User-Agent": bot.userAgent,
+            Accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+          },
+        });
+        const serverHeader = res.headers.get("server") || res.headers.get("x-powered-by") || "Unknown";
+        const cfMitigated = (res.headers.get("cf-mitigated") || "").toLowerCase();
+        const snippet = (await res.text()).slice(0, 2000);
+        const challenge =
+          cfMitigated.includes("challenge") ||
+          /just a moment\.\.\.|attention required!\s*\|\s*cloudflare|checking your browser|cf-browser-verification|access denied|bot protection/i.test(
+            snippet
+          );
+        const blockedByEdge =
+          res.status === 403 || res.status === 406 || res.status === 429 || res.status === 503 || challenge;
+        return {
+          botName: bot.botName,
+          category: bot.category,
+          statusCode: res.status,
+          serverHeader,
+          blockedByEdge,
+          verdict: blockedByEdge
+            ? `BLOCKED_BY_WAF (HTTP ${res.status}${challenge ? ", challenge page" : ""})`
+            : `ALLOWED (HTTP ${res.status})`,
+        };
+      } catch (err) {
+        return {
+          botName: bot.botName,
+          category: bot.category,
+          statusCode: 0,
+          serverHeader: "Network/Timeout",
+          blockedByEdge: false,
+          verdict: `ERROR: ${err.message}`,
+        };
+      } finally {
+        clearTimeout(timer);
+      }
+    })
+  );
+
+  const blockedSearch = probes.filter((p) => p.category === "search_citation" && p.blockedByEdge);
+  return {
+    ok: true,
+    domain: host,
+    url: href,
+    probes,
+    summary:
+      blockedSearch.length > 0
+        ? `CRITICAL: CDN/WAF silently blocked ${blockedSearch.length} AI Search Citation bot(s): ${blockedSearch
+            .map((b) => `${b.botName} (${b.statusCode})`)
+            .join(", ")}`
+        : "PASS: Edge/WAF allowed live HTTP fetches for OAI-SearchBot, PerplexityBot, and Claude-SearchBot.",
+    cloudflareFixExpression:
+      blockedSearch.length > 0
+        ? '(http.user_agent contains "OAI-SearchBot") or (http.user_agent contains "ChatGPT-User") or (http.user_agent contains "PerplexityBot") or (http.user_agent contains "Claude-SearchBot")'
+        : null,
+  };
+}
+
 const TOOLS = [
+  {
+    name: "probe_ai_firewall",
+    description:
+      "Send live HTTP probes using real AI crawler User-Agents (OAI-SearchBot, PerplexityBot, Claude-SearchBot, GPTBot) to detect silent Cloudflare WAF / Bot Fight Mode 403/429 or challenge blocks even when robots.txt says Allow: /.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        url: {
+          type: "string",
+          description: "Public website URL to probe for live CDN/WAF AI-bot blocking (e.g., https://yourdomain.com)",
+        },
+      },
+      required: ["url"],
+    },
+  },
   {
     name: "run_launch_preflight",
     description:
@@ -666,7 +778,9 @@ async function handleRequest(msg) {
       const args = params?.arguments || {};
       let result;
 
-      if (toolName === "run_launch_preflight") {
+      if (toolName === "probe_ai_firewall") {
+        result = await runProbeAiFirewall(args.url);
+      } else if (toolName === "run_launch_preflight") {
         result = await runLaunchPreflight(args.url);
       } else if (toolName === "generate_llms_txt") {
         result = await runGenerateLlmsTxt(args.url);
