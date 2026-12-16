@@ -1,7 +1,7 @@
 {
   "name": "passgeo-mcp",
-  "version": "1.2.0",
-  "description": "Open-source Website Launch Pre-Flight MCP server for Cursor, Claude Code & Windsurf: run dual GEO (AI Search) + WCAG 2.2 (ADA/EAA) audits, validate 12 AI crawlers, and generate ready-to-save /llms.txt & per-path AI robots.txt locally.",
+  "version": "1.3.0",
+  "description": "Open-source Website Launch Pre-Flight MCP server for Cursor, Claude Code & Windsurf: probe Cloudflare WAF AI-bot blocks, run dual GEO (AI Search) + WCAG 2.2 (ADA/EAA) audits, validate 12 AI crawlers, and generate /llms.txt & per-path AI robots.txt locally.",
   "type": "module",
   "bin": {
     "passgeo-mcp": "./bin/passgeo-mcp.mjs"
