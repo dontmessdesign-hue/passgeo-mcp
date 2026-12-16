@@ -51,10 +51,11 @@ npx -y github:dontmessdesign-hue/passgeo-mcp --check https://yourdomain.com
 
 ---
 
-## Included MCP Tools (7 Zero-Dependency Tools)
+## Included MCP Tools (8 Zero-Dependency Tools)
 
 | Tool | What It Does | Output |
 | :--- | :--- | :--- |
+| **`probe_ai_firewall`** | Sends live HTTP probes using real AI crawler User-Agents (`OAI-SearchBot`, `PerplexityBot`, `Claude-SearchBot`, `GPTBot`) | Detects silent **Cloudflare WAF / Bot Fight Mode `403`/`429` or challenge pages** even when `robots.txt` says `Allow: /`, plus outputs a ready-to-paste Cloudflare WAF Skip expression |
 | **`run_launch_preflight`** | **Signature Dual-Compliance Gate**: runs BOTH live AI Search (GEO) via [PassGEO](https://getpassgeo.com) AND WCAG 2.2 / US ADA / EU EAA accessibility via [PassWCAG](https://passwcag.com) in parallel | Combined Launch Gate pass/fail summary, both live report URLs, and an embeddable `PassGEO AI Ready` SVG badge |
 | **`generate_llms_txt`** | Fetches any live site and scaffolds a clean `llmstxt.org`-compliant `/llms.txt` Markdown file locally | Ready-to-save `llms.txt` with title, summary, and discovered canonical internal links |
 | **`generate_ai_robots_txt`** | Generates a clean dual-policy `robots.txt` locally with optional `allowPaths` / `disallowPaths` per-path overrides | Explicitly allows AI Search citation bots (`OAI-SearchBot`, `PerplexityBot`, `Claude-SearchBot`, `Google-Extended`) on allowed paths (with RFC 9309 wildcard guard for `User-agent: *`) while optionally blocking unpaid model-training scrapers (`GPTBot`, `ClaudeBot`, `CCBot`) |
