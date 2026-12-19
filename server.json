@@ -1,16 +1,18 @@
 {
-  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-07-09/server.schema.json",
-  "name": "com.getpassgeo/passgeo-mcp",
-  "description": "Website Launch Pre-Flight MCP Server: audit ChatGPT/Perplexity/Claude AI Search (GEO) visibility, 12 AI crawlers, /llms.txt, Schema.org JSON-LD, and WCAG 2.2 accessibility right inside Cursor, Claude Code & Windsurf.",
-  "version": "1.0.0",
-  "packages": [
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.dontmessdesign-hue/passgeo-mcp",
+  "title": "PassGEO — AI Search (GEO) & WAF Firewall MCP",
+  "description": "Live AI-bot WAF firewall probes, GEO & /llms.txt audits, and AI robots.txt generation.",
+  "repository": {
+    "url": "https://github.com/dontmessdesign-hue/passgeo-mcp",
+    "source": "github"
+  },
+  "websiteUrl": "https://getpassgeo.com",
+  "version": "1.4.0",
+  "remotes": [
     {
-      "registry_name": "npm",
-      "name": "passgeo-mcp",
-      "version": "1.0.0",
-      "runtime_hint": "npx",
-      "package_arguments": [],
-      "environment_variables": []
+      "type": "streamable-http",
+      "url": "https://getpassgeo.com/api/mcp"
     }
   ]
 }
